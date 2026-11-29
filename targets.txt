@@ -4,3 +4,4 @@
 pkm/explain-to-inbox      global
 pkm/plan-diety-zakupy     /Volumes/workspace/zurekarol/obsidian/pkm/2.Areas/3-H-Training
 pkm/raport-tygodnia       /Volumes/workspace/zurekarol/obsidian/pkm/2.Areas/3-H-Training
+pkm/przeglad              /Volumes/workspace/zurekarol/obsidian/pkm
