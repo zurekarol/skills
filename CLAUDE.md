@@ -28,8 +28,8 @@ CHANGELOG.md                          dated entries, newest first
 ## Writing a skill
 
 - Frontmatter needs `name` and `description`. The description says what the skill does **and** when to use it.
-- Body in English. Trigger phrases in the description are in the language the user actually speaks to Claude (often Polish).
-- Older Polish skills stay Polish until they are next edited.
+- **The skill's name sets its language**: a Polish name (`raport-tygodnia`, `przeglad`) → description and body in Polish; an English name (`explain-to-inbox`) → English. Pick the name with this in mind, because names never change.
+- Trigger phrases in the description are in the language the user actually speaks to Claude (often Polish), whatever the skill's language.
 
 ## Installing
 

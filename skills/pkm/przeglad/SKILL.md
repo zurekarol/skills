@@ -1,49 +1,63 @@
 ---
 name: przeglad
-description: Guide the user's weekly PKM review in their Obsidian vault — tidy the Bucket, books, new resources and projects, propose changes one by one, and save a weekly review note. Use when the user says „zrób przegląd”, „przegląd tygodnia”, „przegląd weekly”, „porządki w PKM”, „/przeglad weekly”. Not for the training week report (that is raport-tygodnia).
+description: Prowadzi tygodniowy przegląd PKM w Obsidianie – porządki w Buckecie, książkach, nowych resources i projektach, propozycje zmian po kolei i notatka z przeglądu. Użyj przy „zrób przegląd”, „przegląd tygodnia”, „przegląd weekly”, „porządki w PKM”, „/przeglad weekly”. Nie do raportu z tygodnia treningowego (to raport-tygodnia).
 ---
 
-# Przegląd (PKM review)
+# Przegląd PKM
 
-The vault defines **what** to check; this skill defines **how** to run the review. Never hard-code a checklist here: read it from the vault every time.
+Vault mówi, **co** sprawdzić; ten skill mówi, **jak** poprowadzić przegląd. Nigdy nie wpisuj tu checklisty na stałe –
+czytaj ją z vaulta przy każdym uruchomieniu.
 
-Vault root: `/Volumes/workspace/zurekarol/obsidian/pkm` (run all paths relative to it). Talk to the user and write notes in Polish.
+Root vaulta: `/Volumes/workspace/zurekarol/obsidian/pkm` (wszystkie ścieżki względem niego). Rozmowa i notatki po polsku.
 
-## Modes
+## Tryby
 
-Only `weekly` exists for now. If the user asks for `daily` or `monthly`, say it isn't built yet and stop.
+Na razie istnieje tylko `weekly`. Jeśli Karol prosi o `daily` albo `monthly`, powiedz, że jeszcze ich nie ma, i zakończ.
 
-## Step 1. Read the index
+## Krok 1. Przeczytaj spis
 
-Open `0.Review/_Przeglądy.md`. Every row is one area, done **in table order**. For each row with `Przegląd = weekly`, read the linked checklist and rules.
+Otwórz `0.Review/_Przeglądy.md`. Każdy wiersz to jeden obszar, robiony **w kolejności z tabeli**. Dla każdego wiersza
+z `Przegląd = weekly` przeczytaj podlinkowaną checklistę i zasady.
 
-Resolve `[[Name]]` like Obsidian does: find `Name.md` anywhere in the vault (a `#Heading` part points to that section). If a link doesn't resolve, report it and skip the row; don't guess the rules.
+Linki `[[Nazwa]]` rozwiązuj jak Obsidian: znajdź `Nazwa.md` gdziekolwiek w vaulcie (część `#Nagłówek` wskazuje sekcję).
+Jeśli link się nie rozwiązuje, zgłoś to i pomiń wiersz – nie zgaduj zasad.
 
-Rows with `Kto = ręcznie` are not checked: collect their checklist items for the "Do zrobienia ręcznie" section (Step 4).
+Wierszy z `Kto = ręcznie` nie sprawdzasz: zbierz ich punkty z checklisty do sekcji „Do zrobienia ręcznie” (Krok 4).
 
-## Step 2. Report
+## Krok 2. Raport
 
-Check each `agent` row against its checklist and rules, then show **one report** for all areas before changing anything. Per area: what you found, and what breaks a rule. Useful facts per area:
+Sprawdź każdy wiersz `agent` wg jego checklisty i zasad, a potem pokaż **jeden raport** dla wszystkich obszarów, zanim
+cokolwiek zmienisz. Dla każdego obszaru: co znalazłeś i co łamie zasady. Przydatne fakty:
 
-- **Bucket**: every item in `0.Inbox/Bucket.md`, with where it should go according to the decision tree in `RULES` (project → area → resource → archive → drop).
-- **Książki**: every note in `2.Areas/4-L-Książki/` with `type: book` (skip `_`-prefixed files). Count per `status` against the limits; flag statuses the rules don't define, empty statuses, and `done` books with an empty *Najważniejsze wnioski* section.
-- **Resources**: files in `3.Resources/` modified in the last 7 days (`find 3.Resources -name '*.md' -mtime -7`). Per file: right place in PARA? needs distill?
-- **Projekty**: every `1.Projects/*/_Projekt.md`. Flag a project folder without `_Projekt.md`, missing `state` / goal / `end` / tasks, more `active` projects than the limit, and **stuck** projects: `state: active` with no file in its folder modified for 14 days (`find <folder> -mtime -14` returns nothing), or past `end`.
+- **Bucket**: każda pozycja z `0.Inbox/Bucket.md` i gdzie powinna trafić wg drzewka decyzji z `RULES`
+  (projekt → obszar → resource → archiwum → wyrzuć).
+- **Książki**: każda notatka w `2.Areas/4-L-Książki/` z `type: book` (pomiń pliki zaczynające się od `_`). Policz
+  `status` względem limitów; zgłoś statusy, których zasady nie znają, puste statusy i książki `done` z pustą sekcją
+  *Najważniejsze wnioski*.
+- **Resources**: pliki w `3.Resources/` zmienione w ostatnich 7 dniach (`find 3.Resources -name '*.md' -mtime -7`).
+  Dla każdego: czy jest w dobrym miejscu (PARA)? czy wymaga distill?
+- **Projekty**: każdy `1.Projects/*/_Projekt.md`. Zgłoś folder projektu bez `_Projekt.md`, brak `state` / celu / `end` /
+  zadań, więcej projektów `active` niż limit oraz projekty, które **stoją**: `state: active` i żaden plik w folderze
+  nie zmienił się od 14 dni (`find <folder> -mtime -14` nic nie zwraca) albo minęła data `end`.
 
-## Step 3. Propose changes, one at a time
+## Krok 3. Propozycje zmian, po jednej
 
-Go through the problems from the report one by one. For each, propose **one concrete change** and apply it only after the user says yes. The user may also say no, skip, or ask for something else.
+Przejdź przez problemy z raportu po kolei. Dla każdego zaproponuj **jedną konkretną zmianę** i zastosuj ją dopiero po
+„tak”. Karol może też powiedzieć nie, pomiń albo poprosić o coś innego.
 
-Hard rules:
-- **Never delete** a file or text. "Drop" means move it to the matching folder under `4.Archive/`.
-- Never overwrite an existing file; move with a new name if needed.
-- When moving a Bucket item into a note, remove it from `Bucket.md` only after it has been written to its new place.
+Twarde zasady:
+- **Nigdy nic nie kasuj** – ani plików, ani tekstu. „Wyrzuć” = przenieś do odpowiedniego folderu w `4.Archive/`.
+- Nie nadpisuj istniejących plików; w razie kolizji przenieś pod nową nazwą.
+- Pozycję z Bucketu usuń z `Bucket.md` dopiero wtedy, gdy jest już zapisana w nowym miejscu.
 
-For a **stuck project**: read all notes in its folder, then propose **1–3 next steps**, each small enough for 30 minutes and concrete enough to start without thinking. The user picks one (it goes to the top of *Zadania* in `_Projekt.md` as `- [ ]`) or changes `state` to `paused` / `waiting` (ask what for → `waiting_for`).
+Dla projektu, który **stoi**: przeczytaj wszystkie notatki z jego folderu i zaproponuj **1–3 następne kroki**, każdy
+na maks. 30 minut i na tyle konkretny, żeby dało się zacząć bez myślenia. Karol wybiera jeden (trafia na górę *Zadań*
+w `_Projekt.md` jako `- [ ]`) albo zmienia `state` na `paused` / `waiting` (zapytaj, na co czeka → `waiting_for`).
 
-## Step 4. Save the weekly note
+## Krok 4. Zapisz notatkę tygodniową
 
-Write `0.Review/Tygodniowe/<ISO week>.md` (`date +%G-W%V`, e.g. `2026-W48.md`; create the folder if needed). If it already exists, append a new section with the time instead of overwriting.
+Zapisz `0.Review/Tygodniowe/<tydzień ISO>.md` (`date +%G-W%V`, np. `2026-W48.md`; utwórz folder, jeśli go nie ma).
+Jeśli plik już istnieje, dopisz nową sekcję z godziną zamiast nadpisywać.
 
 ```markdown
 ---
@@ -55,15 +69,15 @@ created: 2026-11-29
 # Przegląd 2026-W48
 
 ## Wynik
-<per area, 1-3 lines: state and what's left>
+<dla każdego obszaru 1–3 linie: stan i co zostało>
 
 ## Zmiany
-- <every change applied in Step 3>
+- <każda zmiana zastosowana w Kroku 3>
 
 ## Do zrobienia ręcznie
-- [ ] <every checklist item from rows with Kto = ręcznie>
+- [ ] <każdy punkt z wierszy Kto = ręcznie>
 ```
 
-If a note from the previous week exists, compare against it in *Wynik* (e.g. "Bucket: 6 → 0").
+Jeśli istnieje notatka z poprzedniego tygodnia, porównaj z nią w *Wynik* (np. „Bucket: 6 → 0”).
 
-In the chat, end with a 2-3 sentence summary and the path to the note.
+Na koniec w czacie: 2–3 zdania podsumowania i ścieżka do notatki.
